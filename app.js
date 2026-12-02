@@ -18,8 +18,6 @@ function startTimer() {
         } else {
             if (timeLeft <= 60) {
                 document.getElementById("time").style.color = "red";
-            } else {
-                document.getElementById("time").style.color = "black";
             }
             const minutes = Math.floor(timeLeft / 60);
             const seconds = timeLeft % 60;
@@ -49,7 +47,7 @@ async function qCounter() {
 // so i just set it to 10 here which works fine.
 qCount = 10;
     // qCount is the number of questions in the quiz
-let qSelection = 20;
+let qSelection = 10;
     // qSelection is the number of questions we have to pick from
 
 function questionsList() {
@@ -116,10 +114,10 @@ function updateLinks() {
 }
 
 function loadQuestion(value) {
-    document.getElementById("option_one").style.color = "black";
-    document.getElementById("option_two").style.color = "black";
-    document.getElementById("option_three").style.color = "black";
-    document.getElementById("option_four").style.color = "black";
+    document.getElementById("option_one").style.color = "";
+    document.getElementById("option_two").style.color = "";
+    document.getElementById("option_three").style.color = "";
+    document.getElementById("option_four").style.color = "";
 
     document.querySelectorAll(`input[name="choice"]`).forEach(radio => radio.checked = false);
     document.querySelector(`input[name="choice"][value="0"]`).disabled = false;
@@ -291,7 +289,6 @@ function finalScore() {
 
 let audio = new Audio('./tmp/freddy.mp3');
 
-// just a fun function no clue what it does
 function funFunction() {
     let page = document.getElementsByClassName('container')[0];
     page.innerHTML = '<img src="./tmp/freddy.gif" alt="Freddy" style="width: 100vw; height: 100vh;">';
