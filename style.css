@@ -7,25 +7,26 @@
     grid-template-columns: 1fr 5fr;
     grid-template-rows: .5fr 1fr 3fr;
     gap:10px;
-    height: auto;
-    background-color:rgb(185, 205, 206);
+    min-height: 100dvh;
+    color:white;
+    background-color:rgb(168, 168, 224);
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
 }
 .header {
     text-align: center;
     align-content:center;
     font-weight: bold;
     font-size: xx-large;
-    background-color:aliceblue;
+    background-color:rgb(186, 186, 231);
     grid-area: header;
 }
 .nav {
     display: flex;
     flex-direction:column;
-    height:500px;
     justify-content: space-evenly;
     text-align: center;
     font-weight: bold;
-    background-color:aliceblue;
+    background-color:rgb(186, 186, 231);
     grid-area: nav;
 }
 .question {
@@ -33,14 +34,14 @@
     text-align: center;
     font-size:x-large;
     font-weight: bold;
-    background-color:aliceblue;
+    background-color:rgb(195, 195, 236);
     grid-area: question;
 }
 .answers {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-    background-color:aliceblue;
+    background-color:rgb(195, 195, 236);
     text-indent: 10%;
     font-weight: bold;
     grid-area: answers;
@@ -49,7 +50,16 @@
     text-align: center;
     align-content: center;
 }
-
-#time {
-    font-size:x-large;
+.question-link {
+    display: block;
+    padding: 10px;
+    color:white;
+    background-color:rgb(186, 186, 231);
+    transition: box-shadow 0.3s ease;
+}
+.question-link:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.18);
+}
+input[type="radio"]:hover {
+    box-shadow: 0 0 8px rgba(0,0,0,.3);
 }
