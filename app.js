@@ -1,4 +1,4 @@
-const freddy = true;
+const freddy = false;
 
 let timeLeft = 300;
 let timerOn = true;
@@ -291,6 +291,16 @@ function finalScore() {
             alert(score +'%! I\'m going to hire somebody to kill you.')
         }
     }
+
+    document.getElementById("time").textContent = score + "%";
+    document.getElementById("time_remaining").textContent = "Final Score";
+    if (score >= 70) {
+        document.getElementById("time").style.color = colorCorrect;
+    } else {
+        document.getElementById("time").style.color = colorIncorrect;
+    }
+
+    timerOn = false;
 }
 
 let audio = new Audio('./tmp/freddy.mp3');
