@@ -49,7 +49,7 @@ async function qCounter() {
 // so i just set it to 10 here which works fine.
 qCount = 10;
     // qCount is the number of questions in the quiz
-let qSelection = 10;
+let qSelection = 20;
     // qSelection is the number of questions we have to pick from
 
 function questionsList() {
