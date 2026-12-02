@@ -50,7 +50,7 @@ let currentQuestion = 0;
 // so i just set it to 10 here which works fine.
 let qCount = 10;
     // qCount is the number of questions in the quiz
-let qSelection = 20;
+let qSelection = 10;
     // qSelection is the number of questions we have to pick from
 
 function questionsList() {
