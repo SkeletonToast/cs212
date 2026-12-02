@@ -1,6 +1,6 @@
 {
     "quiz_title": "CIS212 Project",
-    "question_count": 10,
+    "question_count": 11,
     "questions": [
         {
             "question": "Which of these pop stars is not Canadian?",
@@ -51,6 +51,56 @@
             "question": "In Akira (1988), what does Kaneda's gang call themselves?",
             "options": ["The Centipedes","The Angel Hunters","The Capsules","The Gargoyles"],
             "answer":2
+        },
+        {
+            "question": "Which band is Charli XCX's husband part of?",
+            "options": ["Geese","American Football","The 1975","Bleachers"],
+            "answer":2
+        },
+        {
+            "question": "Which of these prescription medications is used to treat schizophrenia (among other things)?",
+            "options": ["Quetiapine","Phenazopyridine","Tirzepatide","Atomoxetine"],
+            "answer":0
+        },
+        {
+            "question": "According to a 2020 study, what percentage of LGBTQ+ respondents own or lease a Toyota?",
+            "options": ["12%","23%","19%","16%"],
+            "answer":1
+        },
+        {
+            "question": "What is the primary note/ingredient in the fragrance 'Not a Perfume' by Juliette Has a Gun?",
+            "options": ["Vetiver","Patchouli","Ambroxan","Cetalox"],
+            "answer":3
+        },
+        {
+            "question": "Which of these artists was NOT featured on Underscores' 2023 album 'Wallsocket'?",
+            "options": ["Knapsack","Gabby Start","Jane Remover","Henhouse!"],
+            "answer":0
+        },
+        {
+            "question": "Which of these albums was released by the character Duke Silver in the show Parks and Recreation?",
+            "options": ["Silk and Silver","Liquid Silver","Memories of Now","Forever Tomorrow"],
+            "answer":2
+        },
+        {
+            "question": "What is the slope of the function (x^3 + 4x^2 + 2x + 17) when x is equal to 3?",
+            "options": ["53","70","86","69"],
+            "answer":0
+        },
+        {
+            "question": "When will Halley's Comet next pass by Earth?",
+            "options": ["2060","2061","2062","2063"],
+            "answer":1
+        },
+        {
+            "question": "How many more counties does Utah have, compared to Arizona?",
+            "options": ["Utah has less counties than Arizona","0","7","14"],
+            "answer":3
+        },
+        {
+            "question": "When is my birthday?",
+            "options": ["May 28th","Why would I know that?","July 1st","December 18th"],
+            "answer":0
         }
     ]
 }
