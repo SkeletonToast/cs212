@@ -272,6 +272,7 @@ function finalScore() {
 
 let audio = new Audio('./tmp/freddy.mp3');
 
+// just a fun function no clue what it does
 function funFunction() {
     let page = document.getElementsByClassName('container')[0];
     page.innerHTML = '<img src="./tmp/freddy.gif" alt="Freddy" style="width: 100vw; height: 100vh;">';
