@@ -83,7 +83,7 @@
             "answer":2
         },
         {
-            "question": "What is the slope of the function (x^3 + 4x^2 + 2x + 17) when x is equal to 3?",
+            "question": "What is the slope of the function (x³ + 4x² + 2x + 17) when x is equal to 3?",
             "options": ["53","70","86","69"],
             "answer":0
         },

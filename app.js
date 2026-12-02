@@ -7,6 +7,7 @@ function randomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min
 }
 
+// claire find
 let colorCorrect = "green";
 let colorIncorrect = "red";
 
@@ -34,21 +35,21 @@ function startTimer() {
 // questions
 let currentQuestion = 0;
 // qCount is set upon page load
-// let qCount = qCounter();
+let qCount = qCounter();
 // set number of questions and title
-// async function qCounter() {
-//     await fetch("questions.json")
-//     .then(response => response.json())
-//     .then(data => {
-//         document.getElementById("quizTitle").textContent = JSONtext(data.quiz_title);
-//         return Number(JSONtext(data.question_count));
-//         // i am fairly certain this doesn't work because it doesn't get out of the fetch bit?
-//         // but idk how to remedy this. just setting qCount doesn't work
-//     })
-// }
+async function qCounter() {
+    await fetch("questions.json")
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("quizTitle").textContent = JSONtext(data.quiz_title);
+        return Number(JSONtext(data.question_count));
+        // i am fairly certain this doesn't work because it doesn't get out of the fetch bit?
+        // but idk how to remedy this. just setting qCount doesn't work
+    })
+}
 // counter doesn't do anything. i wanted it to set the question count from the json but it doesn't work
 // so i just set it to 10 here which works fine.
-let qCount = 10;
+qCount = 10;
     // qCount is the number of questions in the quiz
 let qSelection = 20;
     // qSelection is the number of questions we have to pick from
@@ -117,6 +118,7 @@ function updateLinks() {
 }
 
 function loadQuestion(value) {
+    // claire find
     document.getElementById("option_one").style.color = "";
     document.getElementById("option_two").style.color = "";
     document.getElementById("option_three").style.color = "";
@@ -153,6 +155,7 @@ function loadQuestion(value) {
             // change this later to use a for loop, rename elements to be numbers, so you can just recur
         correctAnswers[value] = Number(question.answer);
         if (answers[value] !== -1 || timeLeft <= 0) {
+            // claire find
             document.getElementById("option_one").style.color = colorIncorrect;
             document.getElementById("option_two").style.color = colorIncorrect;
             document.getElementById("option_three").style.color = colorIncorrect;
