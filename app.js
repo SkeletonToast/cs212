@@ -36,7 +36,7 @@ let currentQuestion = 0;
 let qCount = qCounter();
 // set number of questions and title
 async function qCounter() {
-    await fetch('./questions.json')
+    await fetch("questions.json")
     .then(response => response.json())
     .then(data => {
         document.getElementById("quizTitle").textContent = JSONtext(data.quiz_title);
@@ -48,6 +48,9 @@ async function qCounter() {
 // counter doesn't do anything. i wanted it to set the question count from the json but it doesn't work
 // so i just set it to 10 here which works fine.
 qCount = 10;
+    // qCount is the number of questions in the quiz
+let qSelection = 10;
+    // qSelection is the number of questions we have to pick from
 
 function questionsList() {
     let verify = false;
@@ -56,7 +59,7 @@ function questionsList() {
         // generate random number
         while (!verify)
         {
-            value = randomInt(0, (qCount - 1));
+            value = randomInt(0, (qSelection - 1));
             verify = verifyQuestion(value, (i + 1))
                 // check to see if it's already in the array
             // if verifyQuestion fails, it just tries again until it works
@@ -97,10 +100,12 @@ function updateLinks() {
         if (answers[index] !== -1) {
             if (answers[index] !== -1 && correctAnswers[index] !== -1 && answers[index] === correctAnswers[index])
             {
-                link.textContent = ('Question ' + (index + 1) + ' (Correct)')
+                link.textContent = ('Question ' + (index + 1) + ' (Correct)');
+                link.style.color = "green";
             }
             else {
-                link.textContent = ('Question ' + (index + 1) + ' (Incorrect)')
+                link.textContent = ('Question ' + (index + 1) + ' (Incorrect)');
+                link.style.color = "red";
             }
         }
         if (answers[index] === -1 && timeLeft <= 0)
@@ -111,6 +116,11 @@ function updateLinks() {
 }
 
 function loadQuestion(value) {
+    document.getElementById("option_one").style.color = "black";
+    document.getElementById("option_two").style.color = "black";
+    document.getElementById("option_three").style.color = "black";
+    document.getElementById("option_four").style.color = "black";
+
     document.querySelectorAll(`input[name="choice"]`).forEach(radio => radio.checked = false);
     document.querySelector(`input[name="choice"][value="0"]`).disabled = false;
     document.querySelector(`input[name="choice"][value="1"]`).disabled = false;
@@ -129,7 +139,7 @@ function loadQuestion(value) {
     }
 
     // this fetches from the json file, and writes the relevant data to the question screen
-    fetch('./questions.json')
+    fetch("questions.json")
     .then(response => response.json())
     .then(data => {
         let question = data.questions[questions[value]];
@@ -142,18 +152,27 @@ function loadQuestion(value) {
             // change this later to use a for loop, rename elements to be numbers, so you can just recur
         correctAnswers[value] = Number(question.answer);
         if (answers[value] !== -1 || timeLeft <= 0) {
+            document.getElementById("option_one").style.color = "red";
+            document.getElementById("option_two").style.color = "red";
+            document.getElementById("option_three").style.color = "red";
+            document.getElementById("option_four").style.color = "red";
+
             switch (correctAnswers[value]) {
                 case 0:
                     document.getElementById("option_one").textContent = JSONtext(question.options[0]) + " (Correct Answer)";
+                    document.getElementById("option_one").style.color = "green";
                     break;
                 case 1:
                     document.getElementById("option_two").textContent = JSONtext(question.options[1]) + " (Correct Answer)";
+                    document.getElementById("option_two").style.color = "green";
                     break;
                 case 2:
                     document.getElementById("option_three").textContent = JSONtext(question.options[2]) + " (Correct Answer)";
+                    document.getElementById("option_three").style.color = "green";
                     break;
                 case 3:
                     document.getElementById("option_four").textContent = JSONtext(question.options[3]) + " (Correct Answer)";
+                    document.getElementById("option_four").style.color = "green";
                     break;
             }
         }
