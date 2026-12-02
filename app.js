@@ -1,3 +1,5 @@
+const freddy = false;
+
 let timeLeft = 300;
 let timerOn = true;
 
@@ -14,6 +16,11 @@ function startTimer() {
                 submitQuiz();
             }
         } else {
+            if (timeLeft <= 60) {
+                document.getElementById("time").style.color = "red";
+            } else {
+                document.getElementById("time").style.color = "black";
+            }
             const minutes = Math.floor(timeLeft / 60);
             const seconds = timeLeft % 60;
             document.getElementById("time").innerHTML = minutes + ":" + seconds.toString().padStart(2, '0');
@@ -38,7 +45,7 @@ async function qCounter() {
         // but idk how to remedy this. just setting qCount doesn't work
     })
 }
-// qcounter doesn't do anything. i wanted it to set the question count from the json but it doesn't work
+// counter doesn't do anything. i wanted it to set the question count from the json but it doesn't work
 // so i just set it to 10 here which works fine.
 qCount = 10;
 
@@ -255,8 +262,20 @@ function finalScore() {
     } else if (score >= 10) {
         alert(score +'%. Just think about that for a minute or two.')
     } else {
-        alert(score +'%! I\'m going to hire somebody to kill you.')
+        if (freddy) {
+            funFunction();
+        } else {
+            alert(score +'%! I\'m going to hire somebody to kill you.')
+        }
     }
+}
+
+let audio = new Audio('./tmp/freddy.mp3');
+
+function funFunction() {
+    let page = document.getElementsByClassName('container')[0];
+    page.innerHTML = '<img src="./tmp/freddy.gif" alt="Freddy" style="width: 100vw; height: 100vh;">';
+    audio.play();
 }
 
 // just a helper to output json element as text
