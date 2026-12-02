@@ -7,6 +7,9 @@ function randomInt(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min
 }
 
+let colorCorrect = "green";
+let colorIncorrect = "red";
+
 function startTimer() {
     const timerInterval = setInterval(() => {
         if (timeLeft <= 0 || !timerOn) {
@@ -17,9 +20,7 @@ function startTimer() {
             }
         } else {
             if (timeLeft <= 60) {
-                document.getElementById("time").style.color = "red";
-            } else {
-                document.getElementById("time").style.color = "black";
+                document.getElementById("time").style.color = colorIncorrect;
             }
             const minutes = Math.floor(timeLeft / 60);
             const seconds = timeLeft % 60;
@@ -33,21 +34,21 @@ function startTimer() {
 // questions
 let currentQuestion = 0;
 // qCount is set upon page load
-let qCount = qCounter();
+// let qCount = qCounter();
 // set number of questions and title
-async function qCounter() {
-    await fetch("questions.json")
-    .then(response => response.json())
-    .then(data => {
-        document.getElementById("quizTitle").textContent = JSONtext(data.quiz_title);
-        return Number(JSONtext(data.question_count));
-        // i am fairly certain this doesn't work because it doesn't get out of the fetch bit?
-        // but idk how to remedy this. just setting qCount doesn't work
-    })
-}
+// async function qCounter() {
+//     await fetch("questions.json")
+//     .then(response => response.json())
+//     .then(data => {
+//         document.getElementById("quizTitle").textContent = JSONtext(data.quiz_title);
+//         return Number(JSONtext(data.question_count));
+//         // i am fairly certain this doesn't work because it doesn't get out of the fetch bit?
+//         // but idk how to remedy this. just setting qCount doesn't work
+//     })
+// }
 // counter doesn't do anything. i wanted it to set the question count from the json but it doesn't work
 // so i just set it to 10 here which works fine.
-qCount = 10;
+let qCount = 10;
     // qCount is the number of questions in the quiz
 let qSelection = 20;
     // qSelection is the number of questions we have to pick from
@@ -101,11 +102,11 @@ function updateLinks() {
             if (answers[index] !== -1 && correctAnswers[index] !== -1 && answers[index] === correctAnswers[index])
             {
                 link.textContent = ('Question ' + (index + 1) + ' (Correct)');
-                link.style.color = "green";
+                link.style.color = colorCorrect;
             }
             else {
                 link.textContent = ('Question ' + (index + 1) + ' (Incorrect)');
-                link.style.color = "red";
+                link.style.color = colorIncorrect;
             }
         }
         if (answers[index] === -1 && timeLeft <= 0)
@@ -116,10 +117,10 @@ function updateLinks() {
 }
 
 function loadQuestion(value) {
-    document.getElementById("option_one").style.color = "black";
-    document.getElementById("option_two").style.color = "black";
-    document.getElementById("option_three").style.color = "black";
-    document.getElementById("option_four").style.color = "black";
+    document.getElementById("option_one").style.color = "";
+    document.getElementById("option_two").style.color = "";
+    document.getElementById("option_three").style.color = "";
+    document.getElementById("option_four").style.color = "";
 
     document.querySelectorAll(`input[name="choice"]`).forEach(radio => radio.checked = false);
     document.querySelector(`input[name="choice"][value="0"]`).disabled = false;
@@ -152,27 +153,27 @@ function loadQuestion(value) {
             // change this later to use a for loop, rename elements to be numbers, so you can just recur
         correctAnswers[value] = Number(question.answer);
         if (answers[value] !== -1 || timeLeft <= 0) {
-            document.getElementById("option_one").style.color = "red";
-            document.getElementById("option_two").style.color = "red";
-            document.getElementById("option_three").style.color = "red";
-            document.getElementById("option_four").style.color = "red";
+            document.getElementById("option_one").style.color = colorIncorrect;
+            document.getElementById("option_two").style.color = colorIncorrect;
+            document.getElementById("option_three").style.color = colorIncorrect;
+            document.getElementById("option_four").style.color = colorIncorrect;
 
             switch (correctAnswers[value]) {
                 case 0:
                     document.getElementById("option_one").textContent = JSONtext(question.options[0]) + " (Correct Answer)";
-                    document.getElementById("option_one").style.color = "green";
+                    document.getElementById("option_one").style.color = colorCorrect;
                     break;
                 case 1:
                     document.getElementById("option_two").textContent = JSONtext(question.options[1]) + " (Correct Answer)";
-                    document.getElementById("option_two").style.color = "green";
+                    document.getElementById("option_two").style.color = colorCorrect;
                     break;
                 case 2:
                     document.getElementById("option_three").textContent = JSONtext(question.options[2]) + " (Correct Answer)";
-                    document.getElementById("option_three").style.color = "green";
+                    document.getElementById("option_three").style.color = colorCorrect;
                     break;
                 case 3:
                     document.getElementById("option_four").textContent = JSONtext(question.options[3]) + " (Correct Answer)";
-                    document.getElementById("option_four").style.color = "green";
+                    document.getElementById("option_four").style.color = colorCorrect;
                     break;
             }
         }
